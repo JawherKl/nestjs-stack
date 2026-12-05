@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class ResourcePermissionService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async shareResource(ownerId: string, resourceId: string, userId: string, permission: 'read' | 'write' | 'admin') {
     return this.prisma.resourcePermission.upsert({
