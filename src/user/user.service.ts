@@ -6,8 +6,8 @@ import { KeycloakService } from '../keycloak/keycloak.service';
 @Injectable()
 export class UserService {
   constructor(
-    private prisma: PrismaService,
-    private keycloakService: KeycloakService
+    private readonly prisma: PrismaService,
+    private readonly keycloakService: KeycloakService
   ) {}
 
   async create(createUserDto: CreateUserDto) {
