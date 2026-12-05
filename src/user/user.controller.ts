@@ -5,7 +5,6 @@ import {
   HttpCode,
   HttpStatus,
   UseGuards,
-  Req,
   Logger,
 } from '@nestjs/common';
 import { UserService } from './user.service';
