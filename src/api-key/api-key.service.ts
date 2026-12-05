@@ -4,7 +4,7 @@ import { randomBytes } from 'crypto';
 
 @Injectable()
 export class ApiKeyService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async generate(userId: string, projectId: string) {
     const key = randomBytes(32).toString('hex');
