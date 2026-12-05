@@ -40,12 +40,6 @@ describe('AppController (e2e)', () => {
     jwtToken = loginResponse.access_token;
   });
 
-  const cleanupDatabase = async () => {
-    await prisma.resource.deleteMany();
-    await prisma.project.deleteMany();
-    await prisma.user.deleteMany();
-  };
-
   describe('Auth', () => {
     it('/auth/register (POST)', () => {
       return request(app.getHttpServer())
