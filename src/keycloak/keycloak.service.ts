@@ -201,8 +201,33 @@ export class KeycloakService {
           },
         }
       );
-    } catch (error) {
-      throw new HttpException('Logout failed', HttpStatus.BAD_REQUEST);
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+          const status = error.response?.status;
+          this.logger.error(
+            `Keycloak logout failed${status ? ` with status ${status}` : ''}: ${error.message}`,
+            error.stack
+          );
+  
+          if (!error.response) {
+            throw new HttpException('Keycloak service is unavailable', HttpStatus.BAD_GATEWAY);
+          }
+  
+          if (status === HttpStatus.BAD_REQUEST) {
+            throw new HttpException(
+              'The refresh token is invalid or expired',
+              HttpStatus.BAD_REQUEST
+            );
+          }
+  
+          throw new HttpException('Logout failed', HttpStatus.BAD_GATEWAY);
+        }
+  
+        this.logger.error(
+          'Unexpected error during logout',
+          error instanceof Error ? error.stack : String(error)
+        );
+        throw new HttpException('Logout failed', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 }
