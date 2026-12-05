@@ -5,7 +5,7 @@ import { PaginationQueryDto } from '../dto/create-pagination.dto';
 
 @Injectable()
 export class ResourceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
     async create(userId: string, createResourceDto: CreateResourceDto) {
     // Check if project exists and user owns it
