@@ -40,15 +40,6 @@ describe('AppController (e2e)', () => {
     jwtToken = loginResponse.access_token;
   });
 
-  /*afterAll(async () => {
-    await cleanupDatabase();
-    await app.close();
-  });*/
-
-  /*beforeEach(async () => {
-    await cleanupDatabase();
-  });*/
-
   const cleanupDatabase = async () => {
     await prisma.resource.deleteMany();
     await prisma.project.deleteMany();
