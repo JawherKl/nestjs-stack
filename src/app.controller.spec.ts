@@ -1,6 +1,4 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { PrismaService } from './prisma/prisma.service';
 import { KeycloakService } from './keycloak/keycloak.service';
