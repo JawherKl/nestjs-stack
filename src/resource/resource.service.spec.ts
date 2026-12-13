@@ -32,7 +32,6 @@ describe('ResourceService', () => {
     }).compile();
 
     service = module.get<ResourceService>(ResourceService);
-    prisma = module.get<PrismaService>(PrismaService);
   });
 
   beforeEach(async () => {
@@ -47,7 +46,6 @@ describe('ResourceService', () => {
     }).compile();
 
     service = module.get<ResourceService>(ResourceService);
-    prisma = module.get<PrismaService>(PrismaService);
   });
 
   describe('create', () => {
