@@ -8,8 +8,8 @@ import { AuditLogService } from 'src/audit-log/audit-log.service';
 @Injectable()
 export class ProjectService {
   constructor(
-    private prisma: PrismaService,
-    private auditLogService: AuditLogService,
+    private readonly prisma: PrismaService,
+    private readonly auditLogService: AuditLogService,
   ) {}
 
   async create(userId: string, dto: CreateProjectDto) {
