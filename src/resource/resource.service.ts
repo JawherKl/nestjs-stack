@@ -140,8 +140,6 @@ export class ResourceService {
   }
 
   async remove(id: string) {
-    const resource = await this.findOne(id);
-    
     return this.prisma.resource.update({
       where: { id },
       data: { isArchived: true }
